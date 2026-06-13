@@ -1,0 +1,501 @@
+:root {
+  --black: #0a0a0a;
+  --dark: #111111;
+  --card: #1a1a1a;
+  --card2: #222222;
+  --green: #39ff14;
+  --green-dim: #2dcc10;
+  --white: #f0f0f0;
+  --muted: #888;
+  --border: #2a2a2a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(57, 255, 20, 0.16), transparent 40%),
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(57, 255, 20, 0.08),
+      transparent 35%
+    );
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 70px;
+}
+
+.nav-logo-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-logo {
+  height: 56px;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.84;
+}
+
+.nav-links {
+  display: flex;
+  gap: 80px;
+  list-style: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-links li {
+  display: inline;
+}
+
+.nav-links a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 400;
+  font-family: 'Barlow', sans-serif;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--green);
+}
+
+.nav-links a:active {
+  color: var(--green);
+}
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 40px;
+  background: var(--card2);
+  border: 2px solid var(--green);
+  padding: 4px 8px;
+  cursor: default;
+  transition: box-shadow 0.2s;
+}
+
+.nav-user:hover {
+  box-shadow: 0 0 12px var(--green);
+}
+
+.nav-user img.nav-user-img,
+.nav-user-initials {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #000;
+  background: var(--green);
+}
+
+.nav-user a {
+  display: inline-block;
+}
+
+.nav-user span {
+  font-size: 14px;
+  color: var(--white);
+}
+
+.nav-user svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--white);
+}
+
+.top-nav-link:focus-visible,
+.btn:focus-visible,
+.nav-logo-link:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+main {
+  width: min(1240px, 92vw);
+  margin: 0 auto;
+  padding: 38px 0 48px;
+}
+
+.page-header {
+  margin-bottom: 28px;
+}
+
+.page-kicker {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.page-header h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(42px, 7vw, 72px);
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.page-header h1 span {
+  color: var(--green);
+}
+
+.page-subtitle {
+  color: #c8c8c8;
+  margin-top: 10px;
+  max-width: 760px;
+  line-height: 1.6;
+}
+
+.quick-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--green), transparent);
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.stat-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  letter-spacing: 1px;
+  line-height: 1;
+  margin-top: 6px;
+}
+
+.stat-sub {
+  color: var(--green);
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.grafik {
+  background: rgba(17, 17, 17, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.grafik-miesiac {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  letter-spacing: 1px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  padding: 0 16px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+}
+
+.btn-outline {
+  border-color: var(--green);
+  color: var(--green);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: rgba(57, 255, 20, 0.08);
+}
+
+.btn-green {
+  background: var(--green);
+  color: #000;
+}
+
+.btn-green:hover {
+  background: #58ff39;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(57, 255, 20, 0.2);
+}
+
+table {
+  text-align: center;
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 920px;
+}
+
+thead {
+  background: rgba(57, 255, 20, 0.06);
+}
+
+td,
+th {
+  border: 1px solid rgba(57, 255, 20, 0.25);
+  padding: 10px 8px;
+  font-size: 13px;
+}
+
+th {
+  color: #e7e7e7;
+  font-weight: 600;
+}
+
+thead tr:first-child th {
+  color: var(--green);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.corner-cell {
+  min-width: 84px;
+  width: 84px;
+  background: rgba(57, 255, 20, 0.1);
+  border-right: 1px solid rgba(57, 255, 20, 0.25);
+  border-bottom: 1px solid rgba(57, 255, 20, 0.25);
+}
+
+tbody th {
+  background: rgba(57, 255, 20, 0.08);
+}
+
+td {
+  color: #cfcfcf;
+}
+
+.slot-free {
+  background: rgba(57, 255, 20, 0.12);
+  color: #a8ff96;
+  font-weight: 600;
+}
+
+.slot-busy {
+  background: rgba(255, 84, 84, 0.14);
+  color: #ff9797;
+  font-weight: 600;
+}
+
+.slot-reserved {
+  background: rgba(57, 255, 20, 0.24);
+  color: #deffd6;
+  font-weight: 700;
+}
+
+.treningi {
+  margin-top: 24px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fitness-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.fitness-card:hover {
+  border-color: rgba(57, 255, 20, 0.52);
+  transform: translateY(-2px);
+}
+
+.fitness-card h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 30px;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+
+.fitness-card p {
+  color: #c6c6c6;
+  line-height: 1.55;
+  min-height: 76px;
+}
+
+.card-meta {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-meta span {
+  color: #9a9a9a;
+  font-size: 13px;
+}
+
+tbody th,
+thead th {
+  border-left: none;
+}
+
+td:last-child,
+th:last-child {
+  border-right: none;
+}
+
+tbody tr:last-child th,
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 1100px) {
+  .quick-stats,
+  .treningi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  nav {
+    padding: 0 18px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  main {
+    width: min(1240px, 95vw);
+    padding-top: 24px;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .quick-stats,
+  .treningi {
+    grid-template-columns: 1fr;
+  }
+
+  .grafik {
+    padding: 14px;
+  }
+
+  .nav-user span:last-child {
+    display: none;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+  }
+
+  .fitness-card p {
+    min-height: 0;
+  }
+
+  .card-meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .card-meta .btn {
+    width: auto;
+  }
+
+  .card-meta .btn-green {
+    width: 100%;
+  }
+
+  .section-head .btn {
+    width: 100%;
+  }
+
+  .section-head .btn-outline {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 44px;
+  }
+
+  .grafik-miesiac {
+    font-size: 32px;
+  }
+}
+
+.active{
+  font-weight: bolder;
+  text-shadow:  0 0 10px #2dcc10;
+}

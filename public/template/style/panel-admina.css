@@ -1,0 +1,369 @@
+/* Import czcionki identycznej jak na stronie głównej */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap');
+
+:root {
+  --primary: #00d800; /* Twoja zieleń */
+  --bg-dark: #070707; /* Nieco ciemniejsze tło */
+  --bg-card: #0c0c0c; /* Nieco ciemniejsze tło kart */
+  --text-light: #ffffff;
+  --text-gray: #a0a0a0; /* Nieco ciemniejszy szary dla kontrastu */
+  --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Bardziej płynna animacja */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  display: flex;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  min-height: 100vh;
+  padding: clamp(16px, 3vw, 40px);
+  gap: 40px;
+  align-items: stretch;
+  overflow-x: hidden;
+}
+
+/* --- LEWY PANEL (STATYSTYKI) - ULEPSZONY --- */
+.left {
+  width: 28%;
+  max-width: 320px;
+  background-color: var(--bg-card);
+  border-radius: 10px;
+  border-left: 3px solid var(--primary); /* Delikatniejsza krawędź */
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.6);
+}
+
+.left h2 {
+  font-size: 1.6rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 40px;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+/* Używamy flex z justify-content: space-between dla równego rozmieszczenia */
+.stats {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between; /* To równo rozrzuca kafelki */
+}
+
+.admin-side-actions {
+  margin-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-side-actions h3 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  color: var(--text-gray);
+  margin-bottom: 2px;
+}
+
+.admin-side-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  background: transparent;
+  border-radius: 4px;
+  padding: 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: var(--transition);
+}
+
+.admin-side-btn i {
+  font-size: 0.92rem;
+  width: 16px;
+  text-align: center;
+}
+
+.admin-side-btn:hover {
+  background: var(--primary);
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(0, 216, 0, 0.4);
+}
+
+.admin-side-btn-danger {
+  border-color: #c64a4a;
+  color: #ff9d9d;
+  background: transparent;
+}
+
+.admin-side-btn-danger:hover {
+  background: #c64a4a;
+  color: #000;
+  box-shadow: 0 5px 20px rgba(198, 74, 74, 0.4);
+}
+
+.theme-toggle {
+  color: var(--text-light);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.theme-toggle:hover {
+  color: var(--text-light);
+}
+
+.stat {
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 25px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.stat:hover {
+  border-color: rgba(0, 216, 0, 0.3);
+  background: rgba(0, 216, 0, 0.03);
+  transform: translateX(3px); /* Delikatny ruch w bok */
+}
+
+.stat h3 {
+  font-size: 0.85rem;
+  color: var(--text-gray);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  letter-spacing: 1.5px;
+}
+
+.stat p {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--primary);
+  line-height: 1;
+}
+
+/* --- PRAWY PANEL (NOWY UKŁAD GRID) --- */
+.right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.titles {
+  padding: 10px 0;
+}
+
+.titles h2:first-child {
+  font-size: 0.9rem;
+  color: var(--primary);
+  letter-spacing: 5px;
+  font-weight: 700;
+}
+
+.titles h2:last-child {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.1;
+  letter-spacing: 1px;
+}
+
+/* NOWA SIATKA DLA KAFELKÓW */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(240px, 1fr)
+  ); /* Mniejsze min szerokości */
+  gap: 30px;
+  padding: 10px 0;
+  flex: 1;
+  align-content: start;
+}
+
+/* Stylizacja dużej karty opcji */
+.option-card {
+  background-color: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  padding: clamp(22px, 3vw, 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: var(--transition);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.option-card:hover {
+  transform: translateY(-8px); /* Większy ruch w górę */
+  border-color: rgba(0, 216, 0, 0.4);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
+}
+
+/* Ikona wewnątrz karty */
+.card-icon {
+  font-size: 2.8rem;
+  color: var(--primary);
+  margin-bottom: 25px;
+  background: rgba(0, 216, 0, 0.06);
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 216, 0, 0.15); /* Delikatny obrys ikony */
+}
+
+.card-icon img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Treść karty */
+.card-content {
+  flex: 1; /* Bardzo ważne - popycha przycisk dokładnie na dół */
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Wyśrodkowuje tekst w pionie */
+}
+
+.option-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  color: var(--text-light);
+  letter-spacing: 1px;
+}
+
+.option-card p {
+  font-size: 0.9rem;
+  color: var(--text-gray);
+  line-height: 1.6;
+}
+
+/* Przycisk wewnątrz karty */
+.options-grid a {
+  text-decoration: none;
+  width: 100%;
+}
+
+.card-btn {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  border: 1px solid var(--primary); /* Cieńsze obramowanie */
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: var(--transition);
+  letter-spacing: 2px;
+}
+
+.card-btn:hover {
+  background: var(--primary);
+  color: #000;
+  transform: translateY(-2px); /* Delikatne podniesienie przycisku */
+  box-shadow: 0 5px 20px rgba(0, 216, 0, 0.4);
+}
+
+.card-btn:focus-visible,
+.admin-side-btn:focus-visible,
+.back-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* Przykładowy styl dla zablokowanego przycisku */
+.btn-locked {
+  border-color: #2a2a2a;
+  color: #444;
+  cursor: not-allowed;
+}
+.btn-locked:hover {
+  background: transparent;
+  color: #444;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Responsywność dla mniejszych ekranów */
+@media (max-width: 1024px) {
+  body {
+    padding: 20px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 992px) {
+  body {
+    flex-direction: column;
+  }
+  .left {
+    width: 100%;
+    max-width: none;
+  }
+  .left h2 {
+    margin-bottom: 20px;
+  }
+  .stats {
+    flex-direction: row; /* Statystyki w rzędzie na telefonach */
+    justify-content: space-evenly;
+    gap: 10px;
+  }
+
+  .admin-side-actions {
+    margin-top: 14px;
+  }
+
+  .admin-side-actions h3 {
+    text-align: center;
+  }
+
+  .admin-side-btn {
+    width: 100%;
+  }
+
+  .stat {
+    flex: 1;
+    padding: 15px;
+  }
+  .stat p {
+    font-size: 2.2rem;
+  }
+}
+
+html,
+body {
+  max-width: 100%;
+}

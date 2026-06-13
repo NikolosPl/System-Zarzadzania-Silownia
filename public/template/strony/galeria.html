@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../img/logo.png" />
+    <title>Galeria | Siło - Wnia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../style/galeria-style.css">
+    <link rel="stylesheet" href="../style/light-theme.css">
+    <script>(function(){var t=localStorage.getItem("theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");})();</script>
+</head>
+<body id="top">
+    
+    <div id="overlay" onclick="full('x')"><img onclick="full('x')" src="../img/X.png" alt="leave"></div>
+    <div class="big-img" id="img1" onclick="full('img1')"><img src="../img/img-galeria/sil1.jpeg" alt="Siłownia - strefa wolna"></div>
+    <div class="big-img" id="img2" onclick="full('img2')"><img src="../img/img-galeria/sil2.jpeg" alt="Siłownia - Maszyny cardio"></div>
+    <div class="big-img" id="img3" onclick="full('img3')"><img src="../img/img-galeria/sil3.jpeg" alt="Siłownia - płaska"></div>
+    <div class="big-img" id="img4" onclick="full('img4')"><img src="../img/img-galeria/sil4.jpeg" alt="Siłownia - strefa wolnych ciężarów"></div>
+    <div class="big-img" id="img5" onclick="full('img5')"><img src="../img/img-galeria/sil5.jpeg" alt="Siłownia - dodatkowe wyposażenie"></div>
+    <div class="big-img" id="img6" onclick="full('img6')"><img src="../img/img-galeria/sil6.jpeg" alt="Siłownia - maszyny"></div>
+
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <a href="menu.html" class="logo">
+                SIŁO -<span> WNIA</span>
+                <img src="../img/logo.png" alt="logo-hantel">
+            </a>
+            <ul class="nav-links">
+                <li><a href="menu.html">START</a></li>
+                <li><a href="aktualnosci.php">AKTUALNOŚCI</a></li>
+                <li><a href="galeria.html">GALERIA</a></li>
+                <li><a href="kontakt.html">KONTAKT</a></li>
+            </ul>
+            <div class="nav-icons">
+                <button class="theme-toggle" id="themeToggle" title="Zmień motyw">🌙</button>
+                <a href="logowanie.php"><i class="fa-solid fa-user"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <header class="gallery-header">
+            <div class="container">
+                <span class="accent-text">NASZA PRZESTRZEŃ</span>
+                <h2>GALERIA OBIEKTU</h2>
+                <div class="divider"></div>
+            </div>
+        </header>
+
+        <section class="gallery-section">
+            <div class="container gallery-grid">
+                <div onclick="full('img1')" class="gallery-item">
+                    <img src="../img/img-galeria/sil1.jpeg" alt="Siłownia - strefa wolna">
+                    <a href="#top">
+                    <div id="gal" class="gallery-overlay">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    </a>
+                </div>
+                <div onclick="full('img2')" class="gallery-item">
+                    <img src="../img/img-galeria/sil2.jpeg" alt="Siłownia - Maszyny cardio">
+                    <a href="#top">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    </a>
+                </div>
+                <div onclick="full('img3')" class="gallery-item">
+                    <img src="../img/img-galeria/sil3.jpeg" alt="Siłownia - płaska">
+                    <a href="#top">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    </a>
+                </div>
+                <div onclick="full('img4')" class="gallery-item">
+                    <img src="../img/img-galeria/sil4.jpeg" alt="Siłownia - strefa wolnych ciężarów">
+                    <a href="#top">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    </a>
+                </div>
+                <div onclick="full('img5')" class="gallery-item">
+                    <img src="../img/img-galeria/sil5.jpeg" alt="Siłownia - dodatkowe wyposażenie">
+                    <a href="#top">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    </a>
+                </div>
+                <div onclick="full('img6')" class="gallery-item">
+                    <img src="../img/img-galeria/sil6.jpeg" alt="Siłownia - maszyny">
+                    <a href="#top">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function full(name){
+            let id = name;
+            if(name == 'x'){
+                document.getElementById("overlay").style.display = "none";
+                document.getElementById("img1").style.display = "none";
+                document.getElementById("img2").style.display = "none";
+                document.getElementById("img3").style.display = "none";
+                document.getElementById("img4").style.display = "none";
+                document.getElementById("img5").style.display = "none";
+                document.getElementById("img6").style.display = "none";
+            }
+            else if (document.getElementById(id).style.display != "block"){
+                document.getElementById("overlay").style.display = "block";
+                document.getElementById(id).style.display = "block";
+            }
+            else{
+                document.getElementById("overlay").style.display = "none";
+                document.getElementById(id).style.display = "none";
+            }  
+            document.addEventListener("keydown", e => {
+                if (e.key === "Escape") {
+                    full('x');
+                }
+            });  
+        }
+    </script>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-info">
+                <h3>SIŁO -<span> WNIA</span></h3>
+                <p>Najlepszy sprzęt i profesjonalna kadra w Poznaniu.</p>
+            </div>
+            <div class="footer-social">
+                <h4>OBSERWUJ NAS</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© Siło -<span> Wnia</span></p>
+        </div>
+    </footer>
+
+    <script>
+        (function(){
+            var btn=document.getElementById("themeToggle");
+            var html=document.documentElement;
+            if(!btn)return;
+            btn.textContent=html.getAttribute("data-theme")==="light"?"☀️":"🌙";
+            btn.addEventListener("click",function(){
+                if(html.getAttribute("data-theme")==="light"){
+                    html.removeAttribute("data-theme");
+                    localStorage.setItem("theme","dark");
+                    btn.textContent="🌙";
+                }else{
+                    html.setAttribute("data-theme","light");
+                    localStorage.setItem("theme","light");
+                    btn.textContent="☀️";
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
+
+
+

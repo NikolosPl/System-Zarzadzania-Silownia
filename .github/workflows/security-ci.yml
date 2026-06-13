@@ -1,0 +1,29 @@
+name: Security CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  php-lint-and-audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: PHP syntax lint
+        run: find public -type f -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Composer audit
+        run: composer audit --no-interaction

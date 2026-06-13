@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg1"
+   width="800"
+   height="800"
+   viewBox="0 0 800 800"
+   sodipodi:docname="logo.svg"
+   inkscape:version="1.4 (86a8ad7, 2024-10-11)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="0.64611882"
+     inkscape:cx="126.13779"
+     inkscape:cy="512.28967"
+     inkscape:window-width="1920"
+     inkscape:window-height="991"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g1" />
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Image"
+     id="g1">
+    <path
+       id="rect1"
+       style="fill:#00d800;stroke:#ffffff;stroke-width:0;stroke-linejoin:bevel"
+       d="m 157.09186,392.24234 h 19.05609 v 56.49116 h -19.05609 z" />
+    <rect
+       style="fill:#00d800;fill-opacity:1;stroke:#ffffff;stroke-width:0;stroke-linejoin:bevel;paint-order:stroke fill markers"
+       id="rect4"
+       width="49.139568"
+       height="171.79503"
+       x="189.59361"
+       y="335.07767"
+       rx="8.3999996" />
+    <use
+       x="0"
+       y="0"
+       xlink:href="#rect4"
+       id="use4"
+       transform="matrix(1.1535433,0,0,1.3513514,33.377675,-148.29712)" />
+    <rect
+       style="fill:#00d800;fill-opacity:1;stroke:#ffffff;stroke-width:0;stroke-linejoin:bevel;paint-order:stroke fill markers"
+       id="rect5"
+       width="142.58214"
+       height="55.910767"
+       x="322.50259"
+       y="392.72961" />
+    <path
+       id="path5"
+       style="fill:#00d800;stroke:#ffffff;stroke-width:0;stroke-linejoin:bevel"
+       d="m 630.68846,392.14561 h -19.03173 v 56.49116 h 19.03173 z" />
+    <rect
+       style="fill:#00d800;fill-opacity:1;stroke:#ffffff;stroke-width:0;stroke-linejoin:bevel;paint-order:stroke fill markers"
+       id="rect6"
+       width="49.076736"
+       height="171.79503"
+       x="-598.22827"
+       y="334.9809"
+       rx="8.3892584"
+       transform="scale(-1,1)" />
+    <use
+       x="0"
+       y="0"
+       xlink:href="#rect4"
+       id="use6"
+       transform="matrix(-1.1520683,0,0,1.3513514,754.24444,-148.39385)" />
+  </g>
+</svg>

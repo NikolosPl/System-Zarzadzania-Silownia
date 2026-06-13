@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../img/logo.png" />
+    <title>Kontakt | Siło - Wnia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../style/kontakt-style.css">
+    <link rel="stylesheet" href="../style/light-theme.css">
+    <script>(function(){var t=localStorage.getItem("theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");})();</script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <a href="menu.html" class="logo">
+                SIŁO -<span> WNIA</span>
+                <img src="../img/logo.png" alt="logo-hantel">
+            </a>
+            <ul class="nav-links">
+                <li><a href="menu.html">START</a></li>
+                <li><a href="aktualnosci.php">AKTUALNOŚCI</a></li>
+                <li><a href="galeria.html">GALERIA</a></li>
+                <li><a href="kontakt.html">KONTAKT</a></li>
+            </ul>
+            <div class="nav-icons">
+                <button class="theme-toggle" id="themeToggle" title="Zmień motyw">🌙</button>
+                <a href="logowanie.php"><i class="fa-solid fa-user"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="kontakt-section">
+            <div class="container">
+                <div class="feature-card">
+                    <div class="feature-img map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2433.626348639535!2d16.9213854770289!3d52.41344444390772!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47045b3762828453%3A0x86b0266395525501!2zTWFyc3phxYJrb3dza2EgNDAsIDYwLTEwMSBQb3puYcWE!5e0!3m2!1spl!2spl!4v1700000000000!5m2!1spl!2spl" 
+                            width="100%" height="600" style="border:0;" allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
+
+                    <div class="feature-text contact-details">
+                        <span class="accent-text">BĄDŹMY W KONTAKCIE</span>
+                        <h2>KONTAKT</h2>
+                        <div class="divider"></div>
+                        
+                        <div class="contact-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <h3>Telefon</h3>
+                                <p>+48 000 000 000</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <h3>E-mail</h3>
+                                <p>siłownia@xxx.pl</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <h3>Adres</h3>
+                                <p>Poznań, ul. Marszałkowska 40</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item hours">
+                            <i class="fa-solid fa-clock"></i>
+                            <div>
+                                <h3>Godziny Otwarcia</h3>
+                                <p><span>Pon - Pt:</span> 06:00 - 23:00</p>
+                                <p><span>Sobota:</span> 08:00 - 20:00</p>
+                                <p><span>Niedziela:</span> 09:00 - 18:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-info">
+                <h3>SIŁO -<span> WNIA</span></h3>
+                <p>Najlepszy sprzęt i profesjonalna kadra w Poznaniu.</p>
+            </div>
+            <div class="footer-social">
+                <h4>OBSERWUJ NAS</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© Siło -<span> Wnia</span></p>
+        </div>
+    </footer>
+
+    <script>
+        (function(){
+            var btn=document.getElementById("themeToggle");
+            var html=document.documentElement;
+            if(!btn)return;
+            btn.textContent=html.getAttribute("data-theme")==="light"?"☀️":"🌙";
+            btn.addEventListener("click",function(){
+                if(html.getAttribute("data-theme")==="light"){
+                    html.removeAttribute("data-theme");
+                    localStorage.setItem("theme","dark");
+                    btn.textContent="🌙";
+                }else{
+                    html.setAttribute("data-theme","light");
+                    localStorage.setItem("theme","light");
+                    btn.textContent="☀️";
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
+
+

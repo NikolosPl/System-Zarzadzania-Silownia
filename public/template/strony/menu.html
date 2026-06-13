@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../img/logo.png" />
+    <title>Siło - Wnia | Oficjalna Strona</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../style/menu-style.css">
+    <link rel="stylesheet" href="../style/light-theme.css">
+    <script>(function(){var t=localStorage.getItem("theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");})();</script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <a href="#" class="logo">
+                SIŁO -<span> WNIA</span>
+                <img src="../img/logo.png" alt="logo-hantel">
+            </a>
+            <ul class="nav-links">
+                <li><a href="#">START</a></li>
+                <li><a href="aktualnosci.php">AKTUALNOŚCI</a></li>
+                <li><a href="galeria.html">GALERIA</a></li>
+                <li><a href="kontakt.html">KONTAKT</a></li>
+            </ul>
+            <div class="nav-icons">
+                <button class="theme-toggle" id="themeToggle" title="Zmień motyw">🌙</button>
+                <a href="logowanie.php"><i class="fa-solid fa-user"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <span class="subtitle">ZBUDUJ SWOJE CIAŁO</span>
+            <h1>SIŁOWNIA</h1>
+            <p style="font-size: 120%;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Error, expedita magnam voluptatum eum quidem ratione?</p>
+            <div class="hero-btns">
+                <a href="#" class="btn btn-primary">ZACZNIJ TERAZ</a>
+                <a href="#" class="btn btn-outline">AKTUALNOSCI</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="about">
+        <div class="container">
+            <div class="feature-card">
+                <div class="feature-img">
+                    <img src="../img/prototyp-zdjecia.png" alt="prototyp-zdjecia">
+                </div>
+                <div class="feature-text">
+                    <span class="accent-text">NASZA MISJA</span>
+                    <h2>TRENUJ Z PASJĄ</h2>
+                    <div class="divider"></div>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum aliquid deserunt magnam beatae doloremque fugiat consequatur voluptate molestiae!</p><br>
+                    <ul class="check-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Lorem, ipsum dolor.</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Lorem, ipsum dolor.</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Lorem, ipsum dolor.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="feature-card reverse">
+                <div class="feature-img">
+                    <img src="../img/prototyp-zdjecia.png" alt="prototyp-zdjecia">
+                </div>
+                <div class="feature-text">
+                    <span class="accent-text">TWÓJ CEL</span>
+                    <h2>TRENINGI PERSONALNE</h2>
+                    <div class="divider"></div>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae laboriosam quaerat provident placeat quidem facere cumque.</p>
+                    <a href="#" class="btn btn-primary">UMÓW KONSULTACJĘ</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-info">
+                <h3>SIŁO -<span> WNIA</span></h3>
+                <p>Lorem ipsum dolor sit.</p>
+            </div>
+            <div class="footer-social">
+                <h4>OBSERWUJ NAS</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; Siło -<span> Wnia</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+    <script>
+        (function(){
+            var btn=document.getElementById("themeToggle");
+            var html=document.documentElement;
+            if(!btn)return;
+            btn.textContent=html.getAttribute("data-theme")==="light"?"☀️":"🌙";
+            btn.addEventListener("click",function(){
+                if(html.getAttribute("data-theme")==="light"){
+                    html.removeAttribute("data-theme");
+                    localStorage.setItem("theme","dark");
+                    btn.textContent="🌙";
+                }else{
+                    html.setAttribute("data-theme","light");
+                    localStorage.setItem("theme","light");
+                    btn.textContent="☀️";
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
+
+

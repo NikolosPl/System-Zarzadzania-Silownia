@@ -1,0 +1,90 @@
+@import "panel-admina.css";
+
+main{
+    display: flex;
+}
+
+.posty-left{
+    width: 20%;
+}
+
+.posty-left button{
+    width: 100%;
+    padding: 10px;
+    border-radius: 14px;
+    border: none;
+    background-color: #82FD86;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.8s;
+    border: 2px solid black;
+}
+
+.posty-left button:hover {
+    transform: scale(1.07);
+    background-color: #6cdc6b;
+}
+
+.posty-right{
+    display: flex;
+    justify-content: center;
+    width: 80vw;
+}
+
+.posty-right h2{
+    color: #6cdc6b;
+    text-align: center;
+    margin-bottom: 1em;
+}
+
+.posty-right .form{
+    margin: 20px auto;
+}
+
+.posty-right form{
+    background-color: #1E1E1E;
+    color: white;
+    padding: 1.4em;
+    font-size: 1.4em;
+    border-radius: 12px;
+}
+
+.posty-right form label, .posty-right form input{
+    margin: 20px 5px;
+}
+
+.posty-right form input[type="submit"], .posty-right form input[type="reset"]{
+    width: 100%;
+    padding: 10px;
+    border-radius: 14px;
+    border: none;
+    background-color: #82FD86;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.8s;
+    border: 2px solid black;
+    margin: 10px 5px;
+}
+
+.posty-right form input[type="submit"]:hover, .posty-right form input[type="reset"]:hover{
+    transform: scale(1.07);
+    background-color: #6cdc6b;
+}
+
+.posty-right form input[type="text"], .posty-right form textarea{
+    flex: 1;
+    background-color: #262626;
+    border: 1px solid white;
+    padding: 6px 14px;
+    outline: none;
+    font-size: 17px;
+    border-radius: 17px;
+    transition: .3s;
+    color: white;
+}
+
+#sukces{
+    color: #6cdc6b;
+}
